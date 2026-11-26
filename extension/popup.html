@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>English Fixer</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="brand">
+        <img src="icon.png" class="logo-img" alt="English Fixer">
+        <span class="title">English Fixer</span>
+      </div>
+      <div class="header-actions">
+        <kbd id="shortcutBadge" class="kbd">Ctrl+Shift+E</kbd>
+        <button id="themeToggle" class="icon-btn" title="Toggle theme" aria-label="Toggle theme">
+          <span class="icon-moon">☾</span>
+          <span class="icon-sun">☼</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Tone Selector -->
+    <div id="toneGroup" class="tone-group" role="radiogroup" aria-label="Tone">
+      <button class="tone-btn active" data-tone="fix" type="button">Fix</button>
+      <button class="tone-btn" data-tone="casual" type="button">Casual</button>
+      <button class="tone-btn" data-tone="professional" type="button">Professional</button>
+      <button class="tone-btn" data-tone="genz" type="button">Gen Z</button>
+    </div>
+
+    <!-- Input Box -->
+    <div class="input-card">
+      <textarea
+        id="text"
+        placeholder="Type, paste, or select text on any page..."
+        autofocus
+      ></textarea>
+      <div class="input-footer">
+        <span id="charCount" class="char-count">0 / 5000</span>
+        <button id="clearBtn" class="text-btn" type="button" hidden>Clear</button>
+      </div>
+    </div>
+
+    <!-- Primary Action -->
+    <button id="go" class="primary-btn" type="button">
+      <span class="spinner" aria-hidden="true"></span>
+      <span class="btn-label">Correct Text</span>
+      <span class="btn-hint">↵</span>
+    </button>
+
+    <!-- Fallback Note Banner -->
+    <div id="noteBox" class="banner banner-note" hidden>
+      <strong>Note:</strong>
+      <span id="noteText"></span>
+    </div>
+
+    <!-- Error Banner -->
+    <div id="errorBox" class="banner banner-error" hidden>
+      <strong>Error:</strong>
+      <span id="errorText"></span>
+    </div>
+
+    <!-- Result Card -->
+    <section id="resultCard" class="result-card" hidden>
+      <div class="result-header">
+        <span id="statusBadge" class="badge">Corrected</span>
+        <div class="result-actions">
+          <button id="diffToggle" class="chip-btn active" type="button" title="Highlight changed words">
+            Diff
+          </button>
+          <button id="copy" class="chip-btn" type="button">
+            <span id="copyLabel">Copy</span>
+          </button>
+        </div>
+      </div>
+      <div id="resultText" class="result-text"></div>
+    </section>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
