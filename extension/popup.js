@@ -1,4 +1,4 @@
-const API = "http://127.0.0.1:5000/check";
+const API = "https://english-fixer.onrender.com/check";
 const MAX_CHARS = 5000;
 
 const box = document.getElementById("text");
