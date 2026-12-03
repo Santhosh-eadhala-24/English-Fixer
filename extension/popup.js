@@ -25,9 +25,11 @@ let corrected = "";
 let lastCheckedText = "";
 let isLoading = false;
 
-// Platform-aware
+// Platform-aware shortcut label
 if (/Mac|iPhone|iPad/i.test(navigator.platform || navigator.userAgent)) {
-  shortcutBadge.textContent = "⌘⇧E";
+  shortcutBadge.textContent = "⌥⇧E";
+} else {
+  shortcutBadge.textContent = "Alt+Shift+E";
 }
 
 // Theme
@@ -189,7 +191,7 @@ async function correct() {
       noteBox.hidden = false;
     }
   } catch (e) {
-    errorText.textContent = `${e.message} (make sure the Flask server is running on port 5000)`;
+    errorText.textContent = "Server is waking up or busy. Please try again in a few seconds.";
     errorBox.hidden = false;
   } finally {
     setLoading(false);

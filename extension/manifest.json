@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "English Fixer",
-  "version": "1.0",
-  "description": "Press Ctrl+Shift+E, enter text, get the corrected sentence.",
+  "version": "1.1",
+  "description": "Press Alt+Shift+E, enter text, get the corrected sentence.",
   "icons": {
     "16": "icon.png",
     "48": "icon.png",
@@ -20,7 +20,7 @@
   "host_permissions": ["https://english-fixer.onrender.com/*"],
   "commands": {
     "_execute_action": {
-      "suggested_key": { "default": "Ctrl+Shift+E", "mac": "Command+Shift+E" },
+      "suggested_key": { "default": "Alt+Shift+E", "mac": "Alt+Shift+E" },
       "description": "Open English Fixer"
     }
   }
